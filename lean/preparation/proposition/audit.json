@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "W 的基数至少为二，所以自然数的截断减法与整数表达式一致。两个顶点时右端等于一。",
+      "clause": "local-sparsity",
+      "conclusion": "Lean 对每个满足局部边数前提的 G 要求后续的统一线性界，其边数阈值与原问一致。",
+      "definitions": "Fin p 给 G 的顶点编号，G.induce 保留 W 上的所有原图边，edgeSet.ncard 计数无向边。",
+      "dependencies": "这一条使用 Mathlib 的有限顶点编号、诱导子图和边集基数，核对范围为冻结文件第 11 至 13 行。",
+      "hypotheses": "同一顶点集上的每个子图的边集都包含于诱导子图的边集，而诱导子图本身也属于原问遍历的子图。",
+      "nonvacuity": "两顶点单边图的唯一二顶点诱导子图恰有一条边，因此局部前提确实允许有边的图。",
+      "quantifiers": "目标遍历每个自然数阶及该阶的每个有限简单图 G，并对每个至少有两个顶点的顶点集 W 检查边数。",
+      "scope_and_credit": "UCSD 档案第 90 至 93 行由 Erdős、Faudree、Rousseau 和 Schelp 具名提出该局部条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "条件 0 < N 排除零阶主持图。即使 G 为空图，冻结定义所得 Ramsey 数仍为一。",
+      "clause": "ramsey-number",
+      "conclusion": "自然数 sInf 取出满足红 G 或蓝 H 的染色条件的最小正阶，对应冻结稿的 r(G,H)。",
+      "definitions": "红色简单图和它的补图构成完全图边集的两种颜色，IsContained 表示保边的单射副本，允许出现额外边。",
+      "dependencies": "这一定义使用 Mathlib 的简单图补图、IsContained 和自然数 sInf。有限 Ramsey 定理说明候选集合有元素。",
+      "hypotheses": "G 和 H 都具有有限简单图类型，主持图的顶点集为 Fin N，候选阶还须满足严格正性。",
+      "nonvacuity": "把 G 和 H 分别嵌入同阶完全图，再用经典有限 Ramsey 定理，可得满足染色性质的正整数 N。",
+      "quantifiers": "固定 G 和 H 后，对每个候选正阶 N 检查所有红色边集，再取满足每种染色均有目标副本的最小阶。",
+      "scope_and_credit": "1993 年期刊第 389 页导言明确采用完全主持图的最小正阶。UCSD 问句使用相同的 r 记号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零阶图的无孤点条件会空真，且其边数为零。正一阶简单图因唯一顶点无邻点而不能满足条件。",
+      "clause": "opponent-domain",
+      "conclusion": "冻结命题的上界覆盖每个非空无孤点有限简单图 H，包含书面和 Lean 否证所用的团。",
+      "definitions": "0 < n 表示 H 的顶点集非空。每个顶点都有一个相邻顶点，恰好表达无孤立顶点。",
+      "dependencies": "此处用 Fin n 和 H.Adj 表述定义域，条件不会引入正则性、连通性或其他结构要求。",
+      "hypotheses": "期刊第 389 页摘要要求 H 无孤立顶点。冻结稿显式要求 H 非空，使正主持阶下的线性界适用于有边的对手图。",
+      "nonvacuity": "两顶点完全图有两个顶点且每个顶点都有邻点，因此 H 的允许范围包含至少一个图。",
+      "quantifiers": "每个固定的 G 和已选常数 C 都要处理所有自然数阶 n 及所有满足非空和邻接条件的 H。",
+      "scope_and_credit": "非空的显式约定与期刊采用的正主持阶兼容。Howe 等人的反例均使用至少两个顶点的完全图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "H 非空且无孤点意味着至少有一条边。两顶点完全图给出边数恰为一的允许边界。",
+      "clause": "edge-count",
+      "conclusion": "Lean 的右端为常数乘以 H 的边数，复现冻结稿中的 e(H) 尺度。",
+      "definitions": "Mathlib 的无向 edgeSet 对每条边只计一次。ncard 得到自然数边数，再强制转换为实数。",
+      "dependencies": "边数的这一读取依赖 Mathlib 的 SimpleGraph.edgeSet 和 Set.ncard，以及自然数到实数的强制转换。",
+      "hypotheses": "H 具有有限顶点集，所以 edgeSet 是有限集并且 ncard 给出实际边数。",
+      "nonvacuity": "对每个至少二阶的完全图，边数为阶数取二的二项式系数，可直接用于检验书面反例的比值。",
+      "quantifiers": "对每一个已满足顶点条件的对手图 H，右端使用该 H 自身的边数乘以固定常数。",
+      "scope_and_credit": "期刊第 389 页称边数为图的 size。Howe 等人在预印本第 1 页使用 e(H) 表示同一量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许一阶及零阶的 G。空 G 的 Ramsey 数为一，允许的 H 至少有一条边，因此 C 取一即可。",
+      "clause": "affirmative-uniform-bound",
+      "conclusion": "目标写入原问的肯定命题。证明给出统一上界，否证可由一个固定 G 对每个正 C 给出违例。",
+      "definitions": "左端为最小正完全主持图阶，右端为 C 与 H 的无向边数的乘积，两个自然数计数在实数中比较。",
+      "dependencies": "上界使用冻结的 erdos566VertexRamseyNumber。Palomar 证明提供针对同样反例的独立外部证据。",
+      "hypotheses": "蕴涵的前件为 G 的局部边数条件，内层对 H 的两个前件分别要求正顶点数和无孤立顶点。",
+      "nonvacuity": "书面定理 1.1 给出同一个满足前件的 G，使 r(G,H) 与 e(H) 之比沿一列非空团无界。",
+      "quantifiers": "量词顺序是任取满足局部条件的 G，存在依赖于该 G 的正实数 C，然后对每个允许的 H 使用同一个 C。",
+      "scope_and_credit": "四位原作者提出该全称问题。Howe、Huffman、Kohlmeyer 和 Kruer 给出书面及 Lean 否证，Mira Leung 移植并打包 Palomar 版本。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbfc3bf9ec859b98e3b422ce90e5d1bf7189608820dcc2f4fa7f26b4aec20cb7",
+  "repository": "lean4human/L4H-20261216-113018-A73D-LocallySparseGraphsAreRamseySizeLinear",
+  "reviewer_operation": "site-review-7rqZpYJxJgc7CWu_3v4PrYf_iXzxqOm29U3Pl7oRpFc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "UCSD 档案第 90 至 93 行给出 E566 的完整是非问及四位作者，参考文献第 1 项指向 1993 年期刊。该刊第 389 页提供有限简单图、完全主持图的最小正阶和无孤点约定。第 398 页第 1 问的定位可在 Howe 等人的 SOURCES.md 和 Palomar 登记核对，稿件的原句定位采用已直接核读的 UCSD 档案。逐项核对后，正向目标的证明将回答是，构造一个满足局部条件的固定图且令合法对手图的比值无界将回答否。Hexagon v1 定理 1.1 及 Palomar v1 的实际非空团反例覆盖完整否证。",
+  "source_digest": "de195c02c71c06dd720d65ae1283da35802a07d5883ca04c2846ea32bc39ab6d",
+  "target_id": "proposition"
+}
