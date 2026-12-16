@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-113018-A73D-LocallySparseGraphsAreRamseySizeLinear",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1b40d5d2a886b9639addc7c3b177bbef35c2f7a748bed1d4fdad2b0bbee9101c",
+      "source": {
+        "revision": "b1d723acb0d73a3f1b9ca4c0212d23c9f673819f",
+        "path": "README.md",
+        "sha256": "8d8b8f1292d67f2638cebbf9665c10ac854e4779d5e40f17c7c52ba42da63982",
+        "authors": [
+          "Paul Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "UC San Diego Erdős graph problem archive, “A Ramsey size linear problem”, the paragraph beginning “Suppose a graph”. Definitions: Ramsey Size Linear Graphs (1993), abstract and introduction, p. 389.",
+        "prior_credit": "Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer give the written disproof and a Lean formalization. Mira Leung ported and packaged the formalization for Palomar."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph such that every subgraph on $p\\ge 2$ vertices has at most $2p-3$ edges. Does there exist a constant $C_G>0$ such that\n$$r(G,H)\\le C_G e(H)$$\nfor every nonempty finite simple graph $H$ without isolated vertices?",
+          "title": "Are locally sparse graphs Ramsey size linear? (Erdős Problem 566)",
+          "value": "A precise formulation records which local edge bound was proposed as sufficient for a linear complete-host Ramsey bound and makes the known counterexample checkable against the original question."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限简单图，且任意含 $p\\ge 2$ 个顶点的子图至多有 $2p-3$ 条边。是否存在常数 $C_G>0$，使每个非空且无孤立顶点的有限简单图 $H$ 都满足\n$$r(G,H)\\le C_G e(H)$$\n？",
+          "title": "局部稀疏图的拉姆齐数是否关于对手图的边数线性有界？（埃尔德什问题 566）",
+          "value": "精确定式保留原问的局部边数条件和完全图 Ramsey 上界，使已有反例可以按原问的量词和定义核验。"
+        }
+      }
+    }
+  }
 }
