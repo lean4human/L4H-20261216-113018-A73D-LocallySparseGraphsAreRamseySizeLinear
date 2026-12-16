@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "1b40d5d2a886b9639addc7c3b177bbef35c2f7a748bed1d4fdad2b0bbee9101c",
       "source": {
-        "revision": "b1d723acb0d73a3f1b9ca4c0212d23c9f673819f",
+        "revision": "da3f62a27086f190a9c8479859d96de28a9b2607",
         "path": "README.md",
-        "sha256": "8d8b8f1292d67f2638cebbf9665c10ac854e4779d5e40f17c7c52ba42da63982",
+        "sha256": "de195c02c71c06dd720d65ae1283da35802a07d5883ca04c2846ea32bc39ab6d",
         "authors": [
           "Paul Erdős",
           "R. J. Faudree",
