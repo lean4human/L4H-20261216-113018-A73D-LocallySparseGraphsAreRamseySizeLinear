@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph such that every subgraph on $p\\ge 2$ vertices has at most $2p-3$ edges.",
+      "id": "local-sparsity",
+      "lean_fragment": "  ∀ (p : ℕ) (G : SimpleGraph (Fin p)),\n    (∀ W : Finset (Fin p), 2 ≤ W.card →\n      (G.induce (W : Set (Fin p))).edgeSet.ncard ≤ 2 * W.card - 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Ramsey number $r(G,H)$ is the least positive integer $N$ such that every red–blue coloring of the edges of $K_N$ contains a red copy of $G$ or a blue copy of $H$. Copies need not be induced.",
+      "id": "ramsey-number",
+      "lean_fragment": "noncomputable def erdos566VertexRamseyNumber {p n : ℕ}\n    (G : SimpleGraph (Fin p)) (H : SimpleGraph (Fin n)) : ℕ :=\n  sInf {N : ℕ | 0 < N ∧\n    ∀ red : SimpleGraph (Fin N), G.IsContained red ∨ H.IsContained redᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every nonempty finite simple graph $H$ without isolated vertices?",
+      "id": "opponent-domain",
+      "lean_fragment": "      ∀ (n : ℕ) (H : SimpleGraph (Fin n)), 0 < n →\n        (∀ v : Fin n, ∃ w : Fin n, H.Adj v w) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $e(H)$ is the number of edges of $H$.",
+      "id": "edge-count",
+      "lean_fragment": "        (erdos566VertexRamseyNumber G H : ℝ) ≤ C * (H.edgeSet.ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a finite simple graph such that every subgraph on $p\\ge 2$ vertices has at most $2p-3$ edges. Does there exist a constant $C_G>0$ such that\n$$r(G,H)\\le C_G e(H)$$\nfor every nonempty finite simple graph $H$ without isolated vertices?",
+      "id": "affirmative-uniform-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (G : SimpleGraph (Fin p)),\n    (∀ W : Finset (Fin p), 2 ≤ W.card →\n      (G.induce (W : Set (Fin p))).edgeSet.ncard ≤ 2 * W.card - 3) →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (n : ℕ) (H : SimpleGraph (Fin n)), 0 < n →\n        (∀ v : Fin n, ∃ w : Fin n, H.Adj v w) →\n        (erdos566VertexRamseyNumber G H : ℝ) ≤ C * (H.edgeSet.ncard : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-da3f62a27086f190a9c8479859d96de28a9b2607",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the affirmative statement over all finite simple graphs meeting the local bound. The 2026 preprint gives a fixed counterexample graph and a sequence of cliques whose Ramsey-to-edge-count ratios grow without bound.",
+      "credit": "Paul Erdős, R. J. Faudree, C. C. Rousseau and R. H. Schelp posed the question. Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer gave the written disproof and its Lean formalization. Mira Leung ported and packaged the Lean formalization for Palomar.",
+      "motivation": "Can a local edge bound on every subgraph of a fixed graph force its ordinary two-color Ramsey number to grow at most linearly with the edge count of the opponent graph?",
+      "statement": "Let $G$ be a finite simple graph such that every subgraph on $p\\ge 2$ vertices has at most $2p-3$ edges. Does there exist a constant $C_G>0$ such that\n$$r(G,H)\\le C_G e(H)$$\nfor every nonempty finite simple graph $H$ without isolated vertices?",
+      "title": "Are locally sparse graphs Ramsey size linear? (Erdős Problem 566)"
+    },
+    "zh": {
+      "contribution": "冻结命题以肯定方向表述全称原问。公开书面反例选定一个满足局部条件的图，再取一列完全图，使拉姆齐数与边数之比无界。",
+      "credit": "Paul Erdős、R. J. Faudree、C. C. Rousseau 和 R. H. Schelp 提出原问。Will Howe、Grant Huffman、Jensen Kohlmeyer 和 Liam Kruer 给出书面否证及 Lean 形式化。Mira Leung 将该形式化移植并打包至 Palomar。",
+      "motivation": "对于一个固定的有限简单图，若它的每个至少含两个顶点的子图都满足给定的边数上界，其普通双色拉姆齐数是否就能由对手图的边数线性控制？",
+      "statement": "设 $G$ 是有限简单图，且任意含 $p\\ge 2$ 个顶点的子图至多有 $2p-3$ 条边。是否存在常数 $C_G>0$，使每个非空且无孤立顶点的有限简单图 $H$ 都满足\n$$r(G,H)\\le C_G e(H)$$\n？",
+      "title": "局部稀疏图的拉姆齐数是否关于对手图的边数线性有界？（埃尔德什问题 566）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-113018-A73D-LocallySparseGraphsAreRamseySizeLinear",
+  "review_scope": {
+    "boundary_cases": "局部前提从二顶点起算。H 非空且无孤点故至少有一条边。空 G 的最小正主持阶为一，故这个边界有统一常数一。",
+    "correspondence": {
+      "conclusion": "对每个符合前提的 G 存在一个正实数 C，所有符合前提的 H 都满足以其边数乘 C 为上界的拉姆齐不等式。",
+      "correspondence": "任意有限顶点集均可重新编号为 Fin。任意子图的边都包含在同顶点集的诱导子图中，因此诱导子图检查等价于原问的子图检查。",
+      "definitions": "Lean 用简单图和其补图表示完全主持图的双色边染色，用 IsContained 表示子图副本，用 sInf 取最小正阶，并用 edgeSet.ncard 计边。",
+      "hypotheses": "G 为任意有限简单图，每个至少二点的诱导子图满足局部上界。H 为任意非空无孤点有限简单图。",
+      "reviewer": "site-review-7rqZpYJxJgc7CWu_3v4PrYf_iXzxqOm29U3Pl7oRpFc",
+      "scope": "冻结目标覆盖 E566 的一般是非问，保留正向命题和原提问的类别。后续书面否证及 Palomar 形式化的归功来自保存的独立引文。",
+      "source_statement": "UCSD 图论档案 Ramsey Theory 第 31 题保存一般问句。1993 年期刊第 389 页的摘要和导言确定所用拉姆齐数及边数线性的定义。"
+    },
+    "dependencies": "本轮对照固定 UCSD HTML、期刊第 389 页扫描、Hexagon v1 与 Palomar v1 的固定源码和外部回执，并用 KaTeX 0.19.1 渲染实际题面。",
+    "domains": "G、H 和主持图都是有限简单图，顶点用 Fin 编号。阶和边数为自然数，线性界常数是正实数。",
+    "nonvacuity": "有限 Ramsey 定理保证每对有限图都有候选主持阶。两顶点完全图是合法的对手图，书面反例使用的较大完全图也属于该范围。",
+    "preparer": "site-publication-da3f62a27086f190a9c8479859d96de28a9b2607",
+    "reviewer": "site-review-7rqZpYJxJgc7CWu_3v4PrYf_iXzxqOm29U3Pl7oRpFc",
+    "source_sha256": "de195c02c71c06dd720d65ae1283da35802a07d5883ca04c2846ea32bc39ab6d",
+    "target_digest": "1b40d5d2a886b9639addc7c3b177bbef35c2f7a748bed1d4fdad2b0bbee9101c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "R. J. Faudree",
+      "C. C. Rousseau",
+      "R. H. Schelp"
+    ],
+    "locator": "UC San Diego Erdős graph problem archive, “A Ramsey size linear problem”, the paragraph beginning “Suppose a graph”. Definitions: Ramsey Size Linear Graphs (1993), abstract and introduction, p. 389.",
+    "path": "README.md",
+    "prior_credit": "Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer give the written disproof and a Lean formalization. Mira Leung ported and packaged the formalization for Palomar.",
+    "revision": "da3f62a27086f190a9c8479859d96de28a9b2607",
+    "sha256": "de195c02c71c06dd720d65ae1283da35802a07d5883ca04c2846ea32bc39ab6d"
+  },
+  "source_digest": "de195c02c71c06dd720d65ae1283da35802a07d5883ca04c2846ea32bc39ab6d",
+  "sources": {
+    "README.md": {
+      "sha256": "de195c02c71c06dd720d65ae1283da35802a07d5883ca04c2846ea32bc39ab6d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least positive order of a complete graph with the two-color Ramsey property. -/\nnoncomputable def erdos566VertexRamseyNumber {p n : ℕ}\n    (G : SimpleGraph (Fin p)) (H : SimpleGraph (Fin n)) : ℕ :=\n  sInf {N : ℕ | 0 < N ∧\n    ∀ red : SimpleGraph (Fin N), G.IsContained red ∨ H.IsContained redᶜ}\n\n/-- Erdős Problem 566, in the affirmative direction. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (G : SimpleGraph (Fin p)),\n    (∀ W : Finset (Fin p), 2 ≤ W.card →\n      (G.induce (W : Set (Fin p))).edgeSet.ncard ≤ 2 * W.card - 3) →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (n : ℕ) (H : SimpleGraph (Fin n)), 0 < n →\n        (∀ v : Fin n, ∃ w : Fin n, H.Adj v w) →\n        (erdos566VertexRamseyNumber G H : ℝ) ≤ C * (H.edgeSet.ncard : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "1b40d5d2a886b9639addc7c3b177bbef35c2f7a748bed1d4fdad2b0bbee9101c"
+  },
+  "target_id": "proposition"
+}
