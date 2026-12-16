@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1b40d5d2a886b9639addc7c3b177bbef35c2f7a748bed1d4fdad2b0bbee9101c",
-      "source": {
-        "revision": "da3f62a27086f190a9c8479859d96de28a9b2607",
-        "path": "README.md",
-        "sha256": "de195c02c71c06dd720d65ae1283da35802a07d5883ca04c2846ea32bc39ab6d",
-        "authors": [
-          "Paul Erdős",
-          "R. J. Faudree",
-          "C. C. Rousseau",
-          "R. H. Schelp"
-        ],
-        "locator": "UC San Diego Erdős graph problem archive, “A Ramsey size linear problem”, the paragraph beginning “Suppose a graph”. Definitions: Ramsey Size Linear Graphs (1993), abstract and introduction, p. 389.",
-        "prior_credit": "Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer give the written disproof and a Lean formalization. Mira Leung ported and packaged the formalization for Palomar."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple graph such that every subgraph on $p\\ge 2$ vertices has at most $2p-3$ edges. Does there exist a constant $C_G>0$ such that\n$$r(G,H)\\le C_G e(H)$$\nfor every nonempty finite simple graph $H$ without isolated vertices?",
@@ -38,7 +23,46 @@
           "title": "局部稀疏图的拉姆齐数是否关于对手图的边数线性有界？（埃尔德什问题 566）",
           "value": "精确定式保留原问的局部边数条件和完全图 Ramsey 上界，使已有反例可以按原问的量词和定义核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "局部前提从二顶点起算。H 非空且无孤点故至少有一条边。空 G 的最小正主持阶为一，故这个边界有统一常数一。",
+        "correspondence": {
+          "conclusion": "对每个符合前提的 G 存在一个正实数 C，所有符合前提的 H 都满足以其边数乘 C 为上界的拉姆齐不等式。",
+          "correspondence": "任意有限顶点集均可重新编号为 Fin。任意子图的边都包含在同顶点集的诱导子图中，因此诱导子图检查等价于原问的子图检查。",
+          "definitions": "Lean 用简单图和其补图表示完全主持图的双色边染色，用 IsContained 表示子图副本，用 sInf 取最小正阶，并用 edgeSet.ncard 计边。",
+          "hypotheses": "G 为任意有限简单图，每个至少二点的诱导子图满足局部上界。H 为任意非空无孤点有限简单图。",
+          "reviewer": "site-review-7rqZpYJxJgc7CWu_3v4PrYf_iXzxqOm29U3Pl7oRpFc",
+          "scope": "冻结目标覆盖 E566 的一般是非问，保留正向命题和原提问的类别。后续书面否证及 Palomar 形式化的归功来自保存的独立引文。",
+          "source_statement": "UCSD 图论档案 Ramsey Theory 第 31 题保存一般问句。1993 年期刊第 389 页的摘要和导言确定所用拉姆齐数及边数线性的定义。"
+        },
+        "dependencies": "本轮对照固定 UCSD HTML、期刊第 389 页扫描、Hexagon v1 与 Palomar v1 的固定源码和外部回执，并用 KaTeX 0.19.1 渲染实际题面。",
+        "domains": "G、H 和主持图都是有限简单图，顶点用 Fin 编号。阶和边数为自然数，线性界常数是正实数。",
+        "evidence": {
+          "audit_sha256": "52166448c61d3233d61e5450cace22cec542039cc72d6781a69bff1a1e024b94",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cbfc3bf9ec859b98e3b422ce90e5d1bf7189608820dcc2f4fa7f26b4aec20cb7"
+        },
+        "nonvacuity": "有限 Ramsey 定理保证每对有限图都有候选主持阶。两顶点完全图是合法的对手图，书面反例使用的较大完全图也属于该范围。",
+        "preparer": "site-publication-da3f62a27086f190a9c8479859d96de28a9b2607",
+        "reviewer": "site-review-7rqZpYJxJgc7CWu_3v4PrYf_iXzxqOm29U3Pl7oRpFc",
+        "source_sha256": "de195c02c71c06dd720d65ae1283da35802a07d5883ca04c2846ea32bc39ab6d",
+        "target_digest": "1b40d5d2a886b9639addc7c3b177bbef35c2f7a748bed1d4fdad2b0bbee9101c"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "UC San Diego Erdős graph problem archive, “A Ramsey size linear problem”, the paragraph beginning “Suppose a graph”. Definitions: Ramsey Size Linear Graphs (1993), abstract and introduction, p. 389.",
+        "path": "README.md",
+        "prior_credit": "Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer give the written disproof and a Lean formalization. Mira Leung ported and packaged the formalization for Palomar.",
+        "revision": "da3f62a27086f190a9c8479859d96de28a9b2607",
+        "sha256": "de195c02c71c06dd720d65ae1283da35802a07d5883ca04c2846ea32bc39ab6d"
+      },
+      "state": "ready",
+      "target_digest": "1b40d5d2a886b9639addc7c3b177bbef35c2f7a748bed1d4fdad2b0bbee9101c"
     }
   }
 }
